@@ -44,5 +44,48 @@ fun BookListScreen(
     // TODO T2: Jika isLoading bernilai true, tampilkan CircularProgressIndicator()
     //  di tengah layar sebagai pengganti LazyColumn.
     //  Gunakan Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center).
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Text(
+            text = "Daftar Buku",
+            style = MaterialTheme.typography.headlineSmall
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        if (isLoading) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        } else {
+            LazyColumn {
+                items(books, key = { it.id }) { book ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onBookClick(book.id) }
+                            .padding(vertical = 12.dp)
+                    ) {
+                        Text(
+                            text = book.title,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = book.author,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                    HorizontalDivider()
+                }
+            }
+        }
+    }
 }
 

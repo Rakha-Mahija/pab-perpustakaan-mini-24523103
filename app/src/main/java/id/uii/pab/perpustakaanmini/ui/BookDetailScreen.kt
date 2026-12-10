@@ -33,4 +33,37 @@ fun BookDetailScreen(
     //    - Text("Tahun terbit: ...") berisi book.year
     //    - Text("Sinopsis") dengan gaya titleMedium, lalu book.synopsis
     //  Semua teks harus diambil dari objek book, bukan diketik langsung.
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        TextButton(onClick = onBack) {
+            Text("←")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        if (book == null) {
+            Text("Buku tidak ditemukan")
+        } else {
+            Text(
+                text = book.title,
+                style = MaterialTheme.typography.headlineSmall
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(text = book.author)
+            Text(text = "Tahun terbit: ${book.year}")
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = "Sinopsis",
+                style = MaterialTheme.typography.titleMedium
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(text = book.synopsis)
+        }
+    }
 }
